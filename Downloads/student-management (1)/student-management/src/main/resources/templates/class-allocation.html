@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Class Allocation - SMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light p-5">
+    <div class="container card shadow p-4" style="max-width: 600px; border-radius: 15px;">
+        <h3 class="text-center mb-4">🏫 Class & Section Allocation</h3>
+        <form>
+            <div class="mb-3">
+                <label class="form-label">Student ID / Roll No</label>
+                <input type="text" class="form-control" placeholder="E.g. STU101">
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Assign Class</label>
+                    <select class="form-select">
+                        <option>Class 10</option>
+                        <option>Class 11</option>
+                        <option>Class 12</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Assign Section</label>
+                    <select class="form-select">
+                        <option>Section A</option>
+                        <option>Section B</option>
+                        <option>Section C</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-success w-100">Allocate Now</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Modules - SMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; padding: 40px; }
+        .sub-card {
+            border: none; 
+            border-radius: 15px; 
+            transition: 0.3s;
+            cursor: pointer; 
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .sub-card:hover { 
+            background: #eef2ff; 
+            transform: scale(1.05); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark">Student Management Services</h2>
+        <p class="text-muted">Select a module to manage records</p>
+        <a th:href="@{/}" class="btn btn-sm btn-secondary shadow-sm">← Back to Home</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card sub-card shadow-sm p-4 text-center border-top border-success border-4">
+                <div class="mb-2 fs-2">📝</div>
+                <h5>New Registration</h5>
+                <p class="small text-muted">Register a new student to the system</p>
+                <a th:href="@{/students/add}" class="stretched-link"></a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card sub-card shadow-sm p-4 text-center border-top border-primary border-4">
+                <div class="mb-2 fs-2">👤</div>
+                <h5>Personal Details</h5>
+                <p class="small text-muted">View and manage student profiles</p>
+                <a th:href="@{/students/personal}" class="stretched-link"></a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card sub-card shadow-sm p-4 text-center border-top border-warning border-4">
+                <div class="mb-2 fs-2">📚</div>
+                <h5>Academic Records</h5>
+                <p class="small text-muted">Marksheets and GPA tracking</p>
+                <a th:href="@{/students/academic-records}" class="stretched-link"></a>
+            </div>
+        </div>
+
+        </div>
+
+    <hr class="my-5">
+
+    <h4 class="mb-4">Registered Students</h4>
+    <div class="row">
+        <div th:each="std : ${students}" class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 rounded-4 p-3">
+                <div class="text-center">
+                    <img src="https://ui-avatars.com/api/?name=" th:attrappend="src=${std.name}" class="rounded-circle mb-2" style="width: 80px;" alt="Profile">
+                    <h5 th:text="${std.name}" class="fw-bold">Student Name</h5>
+                    <p th:text="${std.rollNo}" class="text-muted small">Roll No</p>
+                </div>
+                <hr>
+                <p><strong>Course:</strong> <span th:text="${std.course}">CS</span></p>
+                <p><strong>Email:</strong> <span th:text="${std.email}">email@test.com</span></p>
+                <div class="d-flex justify-content-between mt-3">
+                    <a th:href="@{/students/edit/{id}(id=${std.id})}" class="btn btn-outline-primary btn-sm">Edit</a>
+                    <button class="btn btn-outline-danger btn-sm">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

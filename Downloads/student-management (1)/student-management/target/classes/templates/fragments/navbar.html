@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">🎓 SMS</a>
+
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link" href="/admin/dashboard">Admin Panel</a>
+                </li>
+
+                <li class="nav-item" sec:authorize="hasRole('TEACHER')">
+                    <a class="nav-link" href="/teacher/dashboard">Teacher Panel</a>
+                </li>
+
+                <li class="nav-item" sec:authorize="hasRole('STUDENT')">
+                    <a class="nav-link" href="/student/dashboard">Student Panel</a>
+                </li>
+
+                <li class="nav-item" sec:authorize="hasRole('PARENT')">
+                    <a class="nav-link" href="/parent/dashboard">Parent Panel</a>
+                </li>
+
+            </ul>
+
+            <a class="btn btn-danger" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

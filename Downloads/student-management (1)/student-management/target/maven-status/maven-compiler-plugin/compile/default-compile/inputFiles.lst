@@ -1,0 +1,16 @@
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\config\Config.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\config\SecurityConfig.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\controller\AdmissionController.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\controller\DashboardController.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\controller\StudentController.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\entity\Role.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\entity\User.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\model\Admission.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\model\Student.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\repository\AdmissionRepository.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\repository\RoleRepository.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\repository\StudentRepository.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\repository\UserRepository.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\service\StudentService.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\service\UserDetailsServiceImpl.java
+C:\Users\Rex\Downloads\student-management (1)\student-management\src\main\java\com\example\studentmanagement\StudentManagementApplication.java

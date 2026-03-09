@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Communication - SMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f2f5; padding: 40px; }
+        .sub-card { border: none; border-radius: 15px; transition: 0.3s; height: 100%; text-align: center; }
+        .sub-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; background-color: #f8f9fa; }
+        .icon { font-size: 40px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">📢 Communication Center</h2>
+        <a th:href="@{/}" class="btn btn-sm btn-secondary">← Back to Home</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card sub-card shadow-sm p-4">
+                <div class="icon">✉️</div>
+                <h5>SMS & Email</h5>
+                <a th:href="@{/comm/notifications}" class="stretched-link"></a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card sub-card shadow-sm p-4">
+                <div class="icon">🔔</div>
+                <h5>Announcements</h5>
+                <a th:href="@{/comm/announcements}" class="stretched-link"></a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card sub-card shadow-sm p-4">
+                <div class="icon">👨‍👩‍👧‍👦</div>
+                <h5>PT Portal</h5>
+                <a th:href="@{/comm/pt-portal}" class="stretched-link"></a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card sub-card shadow-sm p-4">
+                <div class="icon">🎉</div>
+                <h5>Event Alerts</h5>
+                <a th:href="@{/comm/events}" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

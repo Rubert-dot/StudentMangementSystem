@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SMS Portal | Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Sticky Footer Logic */
+        html, body { height: 100%; }
+      
+        body { 
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            font-family: 'Segoe UI', sans-serif; 
+        }
+
+        .main-content { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; }
+        
+        
+        .navbar { 
+    background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%) !important; 
+    padding: 12px 0; 
+    border-bottom: 3px solid #ffd700; /* Gold line for premium look */
+}
+
+.nav-link { 
+    color: rgba(255,255,255,0.9) !important; 
+    font-weight: 500; 
+}
+
+.nav-link:hover { 
+    color: #ffd700 !important; /* Gold hover effect */
+}
+    
+        .hero-box {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+           s
+            max-width: 700px;
+        }
+        .hero-title { font-size: 2.5rem; font-weight: 800; color: #212529; }
+
+      
+     footer {
+    flex-shrink: 0;
+    background-color: #1e3c72; /* Deep Blue */
+    color: #d1d1d1;
+    padding: 25px 0 15px 0;
+    font-size: 0.85rem;
+    border-top: 4px solid #2a5298;
+}
+
+.footer-title { 
+    color: #ffd700; /* Gold titles */
+    font-weight: 600; 
+    margin-bottom: 12px; 
+    font-size: 1rem; 
+}
+
+.footer-link { 
+    color: #adb5bd; 
+    text-decoration: none; 
+    transition: 0.3s; 
+}
+
+.footer-link:hover { 
+    color: white; 
+}
+.slider-container {
+    overflow: hidden;
+    padding: 20px 0;
+    background: white;
+    white-space: nowrap;
+    position: relative;
+    width: 100%;
+}
+
+.slider-track {
+    display: flex;
+    width: calc(250px * 20); /* Total width of all images */
+    animation: scroll 30s linear infinite;
+}
+
+.slider-track img {
+    width: 250px;
+    height: 180px;
+    object-fit: cover;
+    margin: 0 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-250px * 10)); } /* Adjust based on image count */
+}
+
+
+.slider-container:hover .slider-track {
+    animation-play-state: paused;
+}
+    </style>
+  
+</head>
+<body>
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" th:href="@{/}">🎓 SMS PORTAL</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="showAboutMsg()">About</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Features
+                        </a>
+                        <ul class="dropdown-menu shadow border-0 mt-2">
+                            <li><a class="dropdown-item" th:href="@{/students/modules}">👤 Student Info</a></li>
+                            <li><a class="dropdown-item" th:href="@{/students/personal}">📋 Student List</a></li>
+                            <li><a class="dropdown-item" th:href="@{/academic/modules}">🎓 Academics</a></li>
+                            <li><a class="dropdown-item" th:href="@{/exam/modules}">📝 Examinations</a></li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item fw-bold text-primary" th:href="@{/admission/modules}">
+                                    <i class="bi bi-person-plus-fill me-2"></i> Admission Management
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" th:href="@{/library/modules}">📚 Library System</a></li>
+                            <li><a class="dropdown-item" th:href="@{/comm/modules}">📢 Communication</a></li>
+                            <li><a class="dropdown-item" th:href="@{/analytics/modules}">📊 Analytics</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link fw-bold text-info" th:href="@{/students/add}">+ Add Student</a></li>
+
+                    <li class="nav-item dropdown ms-lg-3">
+                        <a class="btn btn-outline-light btn-sm dropdown-toggle px-3" href="#" role="button" data-bs-toggle="dropdown">Login</a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                            <li><a class="dropdown-item" th:href="@{/student/login}">Student</a></li>
+                            <li><a class="dropdown-item" th:href="@{/teacher/login}">Teacher</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" th:href="@{/admin/login}">Admin</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div th:if="${param.success}" class="container mt-3">
+    <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm rounded-3" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <strong>DONE!</strong> Student details successfully saved to the database.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+</div>
+<main class="main-content py-5">
+    <div class="container">
+        
+        <div class="hero-box mx-auto mb-5">
+            <h1 class="hero-title mb-2">Student Management System</h1>
+            <p class="text-muted mb-4">A unified digital platform for academic excellence and administrative efficiency.</p>
+            <div class="d-flex justify-content-center gap-2">
+                <a th:href="@{/students/add}" class="btn btn-primary px-4 shadow">Get Started</a>
+                <a th:href="@{/about}" class="btn btn-outline-dark px-4">Portal Info</a>
+            </div>
+        </div>
+
+        <div class="row text-center g-4 mb-5">
+            <div class="col-md-3">
+                <div class="p-4 bg-white rounded-4 shadow-sm border-top border-primary border-4">
+                   <h3 class="fw-bold text-dark" th:text="${studentCount}">0</h3>
+                    <p class="text-muted mb-0 small text-uppercase fw-semibold">Students</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 bg-white rounded-4 shadow-sm border-top border-success border-4">
+                    <h3 class="fw-bold text-dark">85+</h3>
+                    <p class="text-muted mb-0 small text-uppercase fw-semibold">Faculty</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 bg-white rounded-4 shadow-sm border-top border-warning border-4">
+                    <h3 class="fw-bold text-dark">40+</h3>
+                    <p class="text-muted mb-0 small text-uppercase fw-semibold">Courses</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="p-4 bg-white rounded-4 shadow-sm border-top border-danger border-4">
+                    <h3 class="fw-bold text-dark">15+</h3>
+                    <p class="text-muted mb-0 small text-uppercase fw-semibold">Labs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-container mt-4 mb-5 shadow-sm">
+            <div class="slider-track">
+                <img src="/images/college1.jpg" alt="1">
+                <img src="/images/college2.jpg" alt="2">
+                <img src="/images/college3.jpg" alt="3">
+                <img src="/images/college4.jpg" alt="4">
+                <img src="/images/college5.jpg" alt="5">
+                <img src="/images/college6.jpg" alt="6">
+                <img src="/images/college7.jpg" alt="7">
+                <img src="/images/college8.jpg" alt="8">
+                <img src="/images/college1.jpg" alt="1">
+                <img src="/images/college2.jpg" alt="2">
+                <img src="/images/college3.jpg" alt="3">
+                <img src="/images/college4.jpg" alt="4">
+                <img src="/images/college5.jpg" alt="5">
+                <img src="/images/college6.jpg" alt="6">
+                <img src="/images/college7.jpg" alt="7">
+                <img src="/images/college8.jpg" alt="8">
+            </div>
+        </div>
+
+    </div>
+</main>
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5 mb-3">
+                <h6 class="footer-title">Student Management System</h6>
+                <p class="pe-md-5">Streamlining education management through digital innovation and secure data handling.</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h6 class="footer-title">Quick Links</h6>
+                <div class="d-flex flex-column">
+                    <a th:href="@{/}" class="footer-link mb-1">Home Dashboard</a>
+                    <a th:href="@{/students/add}" class="footer-link mb-1">Student Registration</a>
+                    <a href="#" class="footer-link">Support Desk</a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6 class="footer-title">Contact</h6>
+                <p class="mb-1">📧 support@smsportal.com</p>
+                <p>📍 Chennai, India</p>
+            </div>
+        </div>
+        <hr>
+        <div class="text-center">
+            <p class="mb-0">© 2026 Student Management System. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+<script>
+function showAboutMsg() {
+    alert("🎓 Student Management System v1.0\n\nDeveloped for managing student records, personal details, and academic performance efficiently.\n\n© 2026 Rex - All Rights Reserved.");
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

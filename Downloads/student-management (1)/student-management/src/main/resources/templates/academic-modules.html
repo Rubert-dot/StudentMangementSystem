@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Academic Modules - SMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; padding: 40px; }
+        .sub-card { border: none; border-radius: 15px; transition: 0.3s; cursor: pointer; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+        .sub-card:hover { background: #eef2ff; transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+        .stretched-link::after { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; content: ""; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark">Academic & Course Management</h2>
+        <p class="text-muted">Manage courses, schedules and syllabus</p>
+        <a th:href="@{/}" class="btn btn-sm btn-secondary">← Back to Home</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card sub-card shadow-sm p-4 text-center">
+                <div class="mb-2">📖</div>
+                <h5>Course & Subject</h5>
+                <p class="small text-muted">Manage subjects and degree programs</p>
+                <a th:href="@{/academic/courses}" class="stretched-link"></a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card sub-card shadow-sm p-4 text-center">
+                <div class="mb-2">📅</div>
+                <h5>Semester Management</h5>
+                <p class="small text-muted">Define academic sessions and years</p>
+                <a th:href="@{/academic/semester}" class="stretched-link"></a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card sub-card shadow-sm p-4 text-center">
+                <div class="mb-2">📤</div>
+                <h5>Syllabus Upload</h5>
+                <p class="small text-muted">Upload course materials and PDF</p>
+                <a th:href="@{/academic/syllabus}" class="stretched-link"></a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card sub-card shadow-sm p-4 text-center">
+                <div class="mb-2">🕒</div>
+                <h5>Timetable Generation</h5>
+                <p class="small text-muted">Create class schedules and routines</p>
+                <a th:href="@{/academic/timetable}" class="stretched-link"></a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card sub-card shadow-sm p-4 text-center">
+                <div class="mb-2">✍️</div>
+                <h5>Assignments & Homework</h5>
+                <p class="small text-muted">Post tasks and track student submissions</p>
+                <a th:href="@{/academic/assignments}" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

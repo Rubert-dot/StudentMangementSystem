@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fee Receipt - SMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #e2e8f0; padding: 50px; }
+        .receipt-container { background: white; padding: 40px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 800px; margin: auto; position: relative; }
+        .receipt-header { border-bottom: 2px solid #3182ce; padding-bottom: 20px; margin-bottom: 30px; }
+        .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg); font-size: 80px; color: rgba(0,0,0,0.05); font-weight: bold; pointer-events: none; }
+        
+        @media print {
+            body { background: white; padding: 0; }
+            .no-print { display: none; }
+            .receipt-container { box-shadow: none; border: 1px solid #eee; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="receipt-container">
+    <div class="watermark">PAID</div>
+    
+    <div class="receipt-header d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="fw-bold text-primary mb-0">STUDENT MGMT SYSTEM</h2>
+            <p class="text-muted small">123, Education Hub, Chennai - 600001</p>
+        </div>
+        <div class="text-end">
+            <h4 class="mb-0">FEES RECEIPT</h4>
+            <p class="text-muted small">Receipt No: #REC-2026-0045</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-6">
+            <p class="mb-1 text-muted">Bill To:</p>
+            <h5 class="fw-bold">Rex (SMS001)</h5>
+            <p class="small">Course: B.Tech Computer Science<br>Year: 2nd Year</p>
+        </div>
+        <div class="col-6 text-end">
+            <p class="mb-1 text-muted">Date of Payment:</p>
+            <h5 class="fw-bold">March 05, 2026</h5>
+            <p class="small">Payment Status: <span class="text-success">Success</span></p>
+        </div>
+    </div>
+
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Description</th>
+                <th class="text-end">Amount (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Tuition Fee - Semester IV</td>
+                <td class="text-end">35,000.00</td>
+            </tr>
+            <tr>
+                <td>Examination Fee</td>
+                <td class="text-end">2,500.00</td>
+            </tr>
+            <tr>
+                <td>Library & Lab Charges</td>
+                <td class="text-end">2,500.00</td>
+            </tr>
+            <tr class="fw-bold border-top-2">
+                <td class="text-end text-primary">Total Paid</td>
+                <td class="text-end text-primary">₹40,000.00</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="mt-5 pt-3 d-flex justify-content-between">
+        <div class="text-center">
+            <p class="small text-muted mb-4">Student Signature</p>
+            <hr style="width: 150px;">
+        </div>
+        <div class="text-center">
+            <p class="small text-muted mb-4">Authorized Seal & Sign</p>
+            <hr style="width: 150px;">
+        </div>
+    </div>
+
+    <div class="text-center mt-5 no-print">
+        <button class="btn btn-dark px-4" onclick="window.print()">📥 Download / Print PDF</button>
+        <a th:href="@{/fee/modules}" class="btn btn-outline-secondary ms-2">Back</a>
+    </div>
+</div>
+
+</body>
+</html>

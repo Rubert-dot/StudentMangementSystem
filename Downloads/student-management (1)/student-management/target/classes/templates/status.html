@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admission Status</title>
+</head>
+<body>
+
+<h2>Check Admission Status</h2>
+
+<form action="dashboard/status" method="get">
+    Enter Email: <input type="email" name="email" required>
+    <button type="submit">Check</button>
+</form>
+
+<h3 th:text="${status}"></h3>
+
+</body>
+</html>

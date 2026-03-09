@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Merit List</title>
+</head>
+<body>
+<h2>Merit List</h2>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Entrance Mark</th>
+    </tr>
+
+    <tr th:each="ad : ${list}">
+        <td th:text="${ad.studentName}"></td>
+        <td th:text="${ad.course}"></td>
+        <td th:text="${ad.entranceMark}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

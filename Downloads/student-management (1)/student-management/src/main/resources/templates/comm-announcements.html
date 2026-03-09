@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>In-App Announcements</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>🔔 Post New Announcement</h3>
+            <button class="btn btn-warning">+ New Post</button>
+        </div>
+        <div class="card border-warning mb-3">
+            <div class="card-header bg-warning text-dark fw-bold">Important Notice</div>
+            <div class="card-body">
+                <h5 class="card-title">Holiday Tomorrow!</h5>
+                <p class="card-text">Dear Students, due to heavy rain, a holiday is declared for tomorrow (March 7th).</p>
+                <p class="text-muted small">Posted by: Principal | Time: 2 mins ago</p>
+            </div>
+        </div>
+        <a th:href="@{/comm/modules}" class="btn btn-secondary btn-sm">Back</a>
+    </div>
+</body>
+</html>
